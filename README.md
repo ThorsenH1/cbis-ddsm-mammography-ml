@@ -41,11 +41,11 @@ flowchart LR
     E --> F[One breast-level score]
 ```
 
-The project uses a pinned [shared training engine](https://github.com/ThorsenH1/medimage-ml-lab) and has a task-specific runner. The published artifact contains source, aggregate benchmark results, and synthetic examples. Dataset files, checkpoints, and individual evaluation predictions stay in local storage.
+The project uses a pinned [shared training engine](https://github.com/ThorsenH1/medimage-ml-lab) and has a task-specific runner. The published artifact contains source, aggregate benchmark results, and synthetic examples. Dataset files, checkpoints, and individual evaluation predictions are not included, because of dataset licences and file size.
 
 ## Reproduce the experiment
 
-Use Python 3.11, PowerShell 7, and a CUDA-capable GPU. The original workstation used an RTX 2080 SUPER with 8 GiB VRAM.
+Use Python 3.11, PowerShell 7, and a CUDA-capable GPU. All reported results were produced on a single NVIDIA RTX 2080 SUPER with 8 GiB VRAM. On Linux or macOS, use `$p = './.venv/bin/python'` instead of the Windows path below; PowerShell 7 (`pwsh`) runs on all three platforms.
 
 ```powershell
 python -m venv .venv
@@ -54,12 +54,12 @@ $p = './.venv/Scripts/python.exe'
 & $p -m pip install -r requirements.txt
 ```
 
-Set the data and pretrained weight locations for your machine. The initial ResNet-18 weight directory uses `hub/checkpoints/resnet18-f37072fd.pth`. The Hugging Face cache uses `refs/main` and `snapshots/<revision>/model.safetensors`. Use the Hugging Face snapshots for `timm/efficientnet_b0.ra_in1k`, `timm/resnet50.a1_in1k`, and `timm/vit_small_patch14_dinov2.lvd142m`. [Initial ResNet-18 weights](https://download.pytorch.org/models/resnet18-f37072fd.pth)
+Download the dataset from the source linked under [Dataset](#dataset) and extract it to `./data/mammo` (or any folder; just change `$data`). Pretrained weights go under `./weights`. The initial ResNet-18 weight directory uses `hub/checkpoints/resnet18-f37072fd.pth`. The Hugging Face cache uses `refs/main` and `snapshots/<revision>/model.safetensors`. Use the Hugging Face snapshots for `timm/efficientnet_b0.ra_in1k`, `timm/resnet50.a1_in1k`, and `timm/vit_small_patch14_dinov2.lvd142m`. [Initial ResNet-18 weights](https://download.pytorch.org/models/resnet18-f37072fd.pth)
 
 ```powershell
-$data = 'D:/datasets/mammo'
-$torchCache = 'D:/models/torch'
-$hf = 'D:/models/huggingface/hub'
+$data = './data/mammo'
+$torchCache = './weights/torch'
+$hf = './weights/huggingface/hub'
 pwsh -File scripts/Run-Project.ps1 -Task mammo -Python $p -DataRoot $data -InitialWeights $torchCache -WeightRoot $hf
 ```
 
@@ -70,7 +70,7 @@ The runner writes the initial experiment under `artifacts/` and the extended sea
 After running the [final training and validation lock](REPRODUCE.md), pass one or both whole projections to the frozen ensemble.
 
 ```powershell
-& $p -m medimage.auc_predict --selection "$experiment/evaluation/mammo-locked-4/selection.json" --work $experiment --previous $search --original artifacts --weights $hf --cc 'C:/images/cc.jpg' --mlo 'C:/images/mlo.jpg' --output "$experiment/mammo-prediction.json"
+& $p -m medimage.auc_predict --selection "$experiment/evaluation/mammo-locked-4/selection.json" --work $experiment --previous $search --original artifacts --weights $hf --cc './my-images/cc.jpg' --mlo './my-images/mlo.jpg' --output "$experiment/mammo-prediction.json"
 ```
 
 The [example](examples/README.md) runs the selected local models on deterministic synthetic inputs. This is a research and education project.

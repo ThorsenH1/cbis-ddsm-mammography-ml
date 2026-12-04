@@ -9,9 +9,9 @@ The transfer runs consume two files from the Mammo-CLIP authors. The original B5
 ```powershell
 $PSNativeCommandUseErrorActionPreference = $true
 $ErrorActionPreference = 'Stop'
-$experiment = 'D:/experiments/mammography-discrimination'
-$mammoClip = 'D:/weights/b5-model-best-epoch-7.tar'
-$rsnaEncoder = 'D:/weights/upmc_breast_clip_det_b5_period_n_ft_seed_10_fold0_best_aucroc_ver084.pth'
+$experiment = './experiments/mammography-discrimination'
+$mammoClip = './weights/b5-model-best-epoch-7.tar'
+$rsnaEncoder = './weights/upmc_breast_clip_det_b5_period_n_ft_seed_10_fold0_best_aucroc_ver084.pth'
 $search = 'search-artifacts'
 $cohort = 'artifacts/cache/mammo-full'
 $pixels1024 = "$experiment/pixels/mammo-spatial-v2"

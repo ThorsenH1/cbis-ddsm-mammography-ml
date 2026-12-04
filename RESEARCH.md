@@ -73,8 +73,8 @@ Using matched resamples of the same 316 test patients, the AUROC change was **âˆ
 Download the DICOM release and its clinical spreadsheet from TCIA. Keep the `$p`, `$hf`, `$experiment` and `$runs` variables and the trained sharp checkpoint from the [main reproduction guide](REPRODUCE.md).
 
 ```powershell
-$cmmdDicom = 'D:/data/CMMD/dicom'
-$cmmdLabels = 'D:/data/CMMD/clinical.xlsx'
+$cmmdDicom = './data/CMMD/dicom'
+$cmmdLabels = './data/CMMD/clinical.xlsx'
 $cmmdCache = "$experiment/cmmd/cache1536"
 & $p -m medimage.mammo_cmmd --dicom $cmmdDicom --labels $cmmdLabels --output $cmmdCache `
     --height 1536 --workers 5 --expected 5202
